@@ -102,6 +102,15 @@ constexpr Unit kUnits[] = {
     {"\xD0\xBC\xD0\xB5\xD1\x81", 30 * kDay},    // мес
     {"\xD0\xB3\xD0\xBE\xD0\xB4", 365 * kDay},   // год
     {"\xD0\xBB\xD0\xB5\xD1\x82", 365 * kDay},   // лет
+    // Chinese: 秒, 分钟, 小时, 天, 周, 个月, 年
+    {"\xE7\xA7\x92", 1},                     // 秒
+    {"\xE5\x88\x86\xE9\x92\x9F", kMinute},   // 分钟
+    {"\xE5\xB0\x8F\xE6\x97\xB6", kHour},     // 小时
+    {"\xE5\xA4\xA9", kDay},                  // 天
+    {"\xE5\x91\xA8", 7 * kDay},              // 周
+    {"\xE4\xB8\xAA\xE6\x9C\x88", 30 * kDay}, // 个月
+    {"\xE6\x9C\x88", 30 * kDay},             // 月
+    {"\xE5\xB9\xB4", 365 * kDay},            // 年
 };
 
 // Short forms right after the number: "21y ago", "3d", "5mo", "2w", "4h".
