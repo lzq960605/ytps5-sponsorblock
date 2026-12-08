@@ -13,6 +13,9 @@ version=1.0.0
 archive_sha256=f93643c04c843d56143b00951df1f8042ea7706ae9f19e4e9abf158e1ead77c5
 manifest_sha256=f4b91f672be037fbac3f82494f1225deaf4c227a03f37ac3ffa56abb213b943f
 url="https://github.com/blackbearreloaded/ps5-opengl/releases/download/v$version/ps5-opengl-sdk-$version.tar.gz"
+# The pinned repository may be unavailable; this mirror serves the same
+# archive (the sha256 pinned above is checked either way).
+mirror="https://github.com/JVK3R/ps5-opengl/releases/download/v$version/ps5-opengl-sdk-$version.tar.gz"
 
 cache="$root/.deps/ps5-opengl"
 archive="$cache/ps5-opengl-sdk-$version.tar.gz"
@@ -23,7 +26,10 @@ mkdir -p "$cache"
 if [[ ! -f $prefix/manifest.sha256 ]]; then
     if [[ ! -f $archive ]] || ! sha256sum --check --status <<<"$archive_sha256  $archive"; then
         printf '==> [opengl] Downloading ps5-opengl SDK %s\n' "$version" >&2
-        curl -fL --retry 3 -o "$archive.part" "$url"
+        if ! curl -fL --retry 3 -o "$archive.part" "$url"; then
+            printf '==> [opengl] Pinned URL unavailable; using the byte-identical mirror\n' >&2
+            curl -fL --retry 3 -o "$archive.part" "$mirror"
+        fi
         mv -- "$archive.part" "$archive"
     fi
     sha256sum --check --status <<<"$archive_sha256  $archive" || {
