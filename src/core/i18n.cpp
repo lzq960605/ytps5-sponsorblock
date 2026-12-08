@@ -63,6 +63,10 @@ constexpr Builtin kBuiltins[] = {
         "nl",
 #include "core/lang/nl.inc"
     },
+    {
+        "zh",
+#include "core/lang/zh.inc"
+    },
 };
 
 struct Table
@@ -259,6 +263,9 @@ std::string youtube_code(std::string_view code)
 {
     if (code == "pt-BR")
         return "pt";
+    // The one Chinese table reads Simplified; YouTube names that zh-CN.
+    if (code == "zh")
+        return "zh-CN";
     return std::string(code.empty() ? std::string_view("en") : code);
 }
 
