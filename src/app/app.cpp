@@ -2762,7 +2762,10 @@ void App::draw_chrome(Frame &frame)
             char text[64];
             const std::string name = i18n::tr(kDays[weekday % 7]);
             const std::string month_name = i18n::tr(kMonths[month - 1]);
-            if (i18n::language() == "en")
+            if (i18n::language() == "zh")
+                std::snprintf(text, sizeof(text), "%s %s%d日", name.c_str(), month_name.c_str(),
+                              day);
+            else if (i18n::language() == "en")
                 std::snprintf(text, sizeof(text), "%s %s %d", name.c_str(), month_name.c_str(),
                               day);
             else

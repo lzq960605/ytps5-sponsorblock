@@ -79,7 +79,9 @@ std::string upload_line(const yt::VideoView &view, const std::string &card_age)
                                               "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
         char text[64];
         const std::string month = i18n::tr(kMonths[m - 1]);
-        if (i18n::language() == "en")
+        if (i18n::language() == "zh")
+            std::snprintf(text, sizeof(text), "%d年%d月%d日", y, m, d);
+        else if (i18n::language() == "en")
             std::snprintf(text, sizeof(text), "%s %d, %d", month.c_str(), d, y);
         else
             std::snprintf(text, sizeof(text), "%d %s %d", d, month.c_str(), y);
@@ -169,11 +171,16 @@ std::string clock_line(bool hours24)
     int month = 0;
     int day = 0;
     if (sys::local_date(&weekday, &month, &day) && month >= 1 && month <= 12)
-        line = i18n::language() == "en"
-                   ? i18n::tr(kDays[weekday % 7]) + " " + i18n::tr(kMonths[month - 1]) + " " +
-                         std::to_string(day) + "  "
-                   : i18n::tr(kDays[weekday % 7]) + " " + std::to_string(day) + " " +
-                         i18n::tr(kMonths[month - 1]) + "  ";
+    {
+        const std::string weekday_name = i18n::tr(kDays[weekday % 7]);
+        const std::string month_name = i18n::tr(kMonths[month - 1]);
+        if (i18n::language() == "zh")
+            line = weekday_name + " " + month_name + std::to_string(day) + "  ";
+        else if (i18n::language() == "en")
+            line = weekday_name + " " + month_name + " " + std::to_string(day) + "  ";
+        else
+            line = weekday_name + " " + std::to_string(day) + " " + month_name + "  ";
+    }
     int hour = 0;
     int minute = 0;
     bool twelve = true;

@@ -66,7 +66,7 @@ struct Settings
     bool live_chat = true;         // a live stream shows its chat beside the picture
     bool trigger_chapters = false; // L2 / R2 jump chapters in the player (easy to hit by accident)
     int language = 0;              // index into kLanguages: the app's own words (0: the console's)
-    static constexpr int kLanguageCount = 11;
+    static constexpr int kLanguageCount = 12;
     // Code and the language's own name; 0 follows the console's system language.
     // (The word joiner after "English" keeps the name from being translated.)
     static constexpr const char *kLanguages[kLanguageCount][2] = {
@@ -82,7 +82,8 @@ struct Settings
         {"pl", "Polski"},
         {"tr", "T\xC3\xBCrk\xC3\xA7"
                "e"},
-        {"nl", "Nederlands"}};
+        {"nl", "Nederlands"},
+        {"zh", "\xE4\xB8\xAD\xE6\x96\x87\xEF\xBC\x88\xE7\xAE\x80\xE4\xBD\x93\xEF\xBC\x89"}};
     int screen_size = 100;    // % of the screen the picture fills (TV overscan cuts edges)
     bool start_screen = true; // at start: who's watching, or the QR sign-in without accounts
     // The player's lower buttons, a bit per kPlayerButtonNames entry that is
